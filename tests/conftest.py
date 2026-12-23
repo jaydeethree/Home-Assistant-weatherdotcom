@@ -17,9 +17,9 @@ from homeassistant.const import (
     CONF_LONGITUDE,
     CONF_NAME,
 )
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.syrupy import HomeAssistantSnapshotExtension
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.syrupy import HomeAssistantSnapshotExtension
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from syrupy.assertion import SnapshotAssertion
 
 from custom_components.weatherdotcom.const import (
@@ -54,13 +54,6 @@ _RAW_CURRENT = _load_json_fixture("current.json")
 _RAW_DAILY_15DAY = _load_json_fixture("daily_15day.json")
 _RAW_DAILY_DAYPART_EXPIRED = _load_json_fixture("daily_daypart_expired.json")
 _RAW_HOURLY_15DAY = _load_json_fixture("hourly_15day.json")
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(
-    enable_custom_integrations: None,
-) -> None:
-    """Enable custom integrations for all tests."""
 
 
 @pytest.fixture

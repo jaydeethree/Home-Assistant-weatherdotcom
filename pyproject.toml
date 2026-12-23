@@ -3,6 +3,9 @@ testpaths = ["tests"]
 norecursedirs = [".git", ".venv", "venv"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+pythonpath = ["."]
 
 [tool.coverage.run]
 source = ["custom_components.weatherdotcom"]
@@ -41,6 +44,6 @@ warn_unused_ignores = true
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
-module = ["pytest_homeassistant_custom_component.*"]
+module = ["pytest_homeassistant.*"]
 ignore_missing_imports = true
 
